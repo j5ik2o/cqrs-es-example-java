@@ -23,7 +23,7 @@ on:
 
 jobs:
   refresh:
-    uses: j5ik2o/ci/.github/workflows/review-thread-resolution.yml@v1
+    uses: j5ik2o/ci/.github/workflows/review-thread-resolution.yml@v2
     permissions:
       contents: read
       checks: write
@@ -32,9 +32,13 @@ jobs:
       pull-requests: read
     with:
       pr_number: ${{ inputs.pr_number }}
-      wait_for_other_checks: ${{ inputs.wait_for_other_checks }}
+      wait_for_other_checks: ${{ format('{0}', inputs.wait_for_other_checks) }}
       base_branch: main
       required_context: Check unresolved comments
       # Publish the status on Dependabot PRs too, so that a required status does not leave them waiting.
       skip_status_for_dependabot: "false"
-      ci_ref: v1
+      extra_ignored_auto_report_author_patterns: |
+        coderabbitai	Review limit reached
+        cursor	Bugbot couldn't run - usage limit reached
+        chatgpt-codex-connector	Codex Review Summary
+      ci_ref: v2
