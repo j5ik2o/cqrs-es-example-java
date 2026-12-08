@@ -7,7 +7,6 @@
     "security"
   ],
   "missingToolsAllowed": {
-    "ruff": "Python の formatter/linter であり、このリポジトリには導入していない（`command -v ruff` が失敗することを確認）。Python スクリプトは既存の CI 経路で扱うため、aislop 用には導入しない。",
     "google-java-format": "Java の整形は Spotless の googleJavaFormat() で管理しており、aislop 用の CLI 単体は導入していない（`command -v google-java-format` が失敗することを確認）。",
     "pmd": "Java の静的解析は既存のビルド/CI 経路で扱っており、pmd は導入していない（`command -v pmd` が失敗することを確認）。"
   },
@@ -38,17 +37,6 @@
           "rule": "ai-slop/narrative-comment",
           "file": ".github/semver-level.py",
           "message": "Narrative comment block (decorative separator)"
-        }
-      ]
-    },
-    {
-      "reason": "テストがページングを強制するためだけに使う page limit パラメータの Javadoc を cross-reference コメントと判定した誤検出。設計上の不変条件ではなくパラメータの用途説明であり、コードへの参照ではない。",
-      "findings": [
-        {
-          "engine": "ai-slop",
-          "rule": "ai-slop/narrative-comment",
-          "file": "rmu/src/main/java/com/github/j5ik2o/cqrs/es/java/rmu/DynamoDBHeadScanner.java",
-          "message": "Narrative comment block (cross-reference commentary)"
         }
       ]
     },
@@ -125,17 +113,6 @@
           "rule": "security/hardcoded-secret",
           "file": "tools/docker-compose/docker-compose-databases.yml",
           "message": "Possible Database connection string with credentials detected in source code"
-        }
-      ]
-    },
-    {
-      "reason": "scripts/aislop-check-bootstrap.mjs は j5ik2o/ci の aislop-check-v6 の aislop/bootstrap.mjs の写しで、ピンの SHA-256 で中身を固定している。ここでは分けられないため、理由付きで受け入れる。解消は https://github.com/j5ik2o/takt-dash/issues/476 で追跡し、issue が閉じたらこのエントリを削除する。",
-      "findings": [
-        {
-          "engine": "code-quality",
-          "rule": "complexity/file-too-large",
-          "file": "scripts/aislop-check-bootstrap.mjs",
-          "message": "File too large (limit: 400, flagged above 441 lines)"
         }
       ]
     }
