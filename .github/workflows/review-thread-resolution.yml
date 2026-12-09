@@ -1,12 +1,11 @@
 name: Review Thread Resolution
 
 on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
   pull_request_review:
     types: [submitted, edited, dismissed]
-  pull_request_review_comment:
-    types: [created, edited, deleted]
-  issue_comment:
-    types: [created, edited, deleted]
   schedule:
     - cron: "17 18 * * *"
   workflow_dispatch:
@@ -23,6 +22,10 @@ on:
 
 jobs:
   refresh:
+    if: >-
+      ${{ github.event_name != 'pull_request'
+      || github.event.action != 'edited'
+      || github.event.changes.base }}
     uses: j5ik2o/ci/.github/workflows/review-thread-resolution.yml@v2
     permissions:
       contents: read
