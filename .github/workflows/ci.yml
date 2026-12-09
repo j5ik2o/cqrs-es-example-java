@@ -35,6 +35,9 @@ jobs:
       - name: Test the test merge resolution
         if: ${{ github.event_name == 'pull_request' }}
         run: node --test .github/scripts/pr-test-merge.test.mjs
+      - name: Test review thread resolution triggers
+        if: ${{ github.event_name == 'pull_request' }}
+        run: node --test .github/scripts/review-thread-resolution.test.mjs
       # Check the current base tip and PR head, not the event's base SHA.
       - name: Resolve the PR's test merge
         id: resolve
